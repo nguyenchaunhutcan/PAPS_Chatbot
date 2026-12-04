@@ -38,8 +38,8 @@ dev = [
 ]
 
 [project.urls]
-Repository = "https://github.com/nguyenchaunhutcan/paps-chatbot"
-Issues = "https://github.com/nguyenchaunhutcan/paps-chatbot/issues"
+Repository = "https://github.com/nguyenchaunhutcan/PAPS_Chatbot"
+Issues = "https://github.com/nguyenchaunhutcan/PAPS_Chatbot/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

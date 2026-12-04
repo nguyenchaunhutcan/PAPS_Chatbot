@@ -4,7 +4,7 @@
 
 Hỏi bằng ngôn ngữ tự nhiên về thành phần hồ sơ, trình tự thực hiện, thời hạn hoặc lệ phí. PAPS tra cứu tài liệu thủ tục, đưa các đoạn liên quan vào Gemini và trả lời kèm căn cứ tham khảo.
 
-[![CI](https://github.com/nguyenchaunhutcan/paps-chatbot/actions/workflows/ci.yml/badge.svg)](https://github.com/nguyenchaunhutcan/paps-chatbot/actions/workflows/ci.yml)
+[![CI](https://github.com/nguyenchaunhutcan/PAPS_Chatbot/actions/workflows/ci.yml/badge.svg)](https://github.com/nguyenchaunhutcan/PAPS_Chatbot/actions/workflows/ci.yml)
 ![Python 3.11–3.13](https://img.shields.io/badge/Python-3.11%E2%80%933.13-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 
@@ -21,8 +21,8 @@ Hỏi bằng ngôn ngữ tự nhiên về thành phần hồ sơ, trình tự th
 Cần Git, Python 3.11–3.13, một MongoDB đang chạy và khóa Gemini API. GitHub Actions kiểm thử với Python 3.11.
 
 ```bash
-git clone https://github.com/nguyenchaunhutcan/paps-chatbot.git
-cd paps-chatbot
+git clone https://github.com/nguyenchaunhutcan/PAPS_Chatbot.git
+cd PAPS_Chatbot
 python -m venv .venv
 ```
 
