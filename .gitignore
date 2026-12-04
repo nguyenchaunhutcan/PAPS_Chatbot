@@ -1,0 +1,45 @@
+# Môi trường & secrets
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Model cache (sentence-transformers / huggingface tải về máy)
+.cache/
+
+# Index cache nếu sau này lưu FAISS xuống đĩa
+*.faiss
+*.pkl
+index_store/
+
+# Dữ liệu nội bộ — bỏ comment nếu không muốn đưa Dataset lên git
+# Dataset/*
+# !Dataset/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+
+# Word Temp Files
+~$*
+*.tmp
+
+# Tài liệu niên luận và kết quả đánh giá lưu riêng
+/Báo cáo/
+/Quy định/
+*Report.docx
+*Report.pdf
+/evaluation/
+/pipeline_demo_results/
+/docs/project_description.txt
+/docs/pylint_report.txt

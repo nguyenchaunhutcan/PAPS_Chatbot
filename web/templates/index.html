@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAPS Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}?v={{ cache_bust }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Overlay for mobile sidebar -->
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <!-- Auth Modal -->
+        <div id="auth-modal" class="auth-modal" style="display: none;">
+            <div class="auth-content">
+                <div class="auth-logo"><i class="fas fa-robot"></i></div>
+                <h2 id="auth-title">Đăng Nhập</h2>
+                <p class="auth-subtitle">Trợ lý ảo về thủ tục hành chính</p>
+                <form id="auth-form">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="auth-username" placeholder="Tên đăng nhập" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="auth-password" placeholder="Mật khẩu" required>
+                    </div>
+                    <button type="submit" id="auth-submit-btn">Xác nhận</button>
+                    <p class="auth-toggle-text">
+                        <span id="auth-toggle-btn">Chưa có tài khoản? Đăng ký ngay</span>
+                    </p>
+                    <div id="auth-error" class="auth-error"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <!-- Sidebar Header: Toggle + New Chat -->
+            <div class="sidebar-header">
+                <button id="sidebar-collapse-btn" class="sidebar-collapse-btn" title="Đóng thanh bên">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <button id="new-chat-btn" class="new-chat-btn" title="Cuộc trò chuyện mới">
+                    <i class="fas fa-pen-to-square"></i>
+                </button>
+            </div>
+
+            <!-- Session List -->
+            <div class="session-list-container">
+                <ul id="session-list" class="session-list">
+                    <!-- Session items will be generated here -->
+                </ul>
+            </div>
+
+            <!-- Bottom section: Settings & User -->
+            <div class="sidebar-bottom">
+                <button id="theme-toggle-btn" class="sidebar-action-btn" title="Giao diện Tối/Sáng">
+                    <i class="fas fa-moon"></i>
+                    <span>Giao diện tối</span>
+                </button>
+                <!-- User profile (shown when logged in) -->
+                <div id="user-profile-container" class="sidebar-user-profile" style="display: none;">
+                    <div class="sidebar-user-info">
+                        <div class="user-avatar"><i class="fas fa-user"></i></div>
+                        <span id="user-display-name" class="user-display-name"></span>
+                    </div>
+                    <button id="auth-logout-btn" class="sidebar-logout-btn" title="Đăng xuất">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+                <!-- Login button (shown when logged out) -->
+                <button id="auth-open-btn" class="sidebar-action-btn auth-open-btn" title="Đăng nhập">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Đăng nhập</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <div class="chat-wrapper">
+            <!-- Thin top bar with sidebar open button (visible when sidebar is collapsed) -->
+            <header class="chat-header" id="chat-header">
+                <button id="menu-btn" class="menu-btn" title="Mở thanh bên"><i class="fas fa-bars"></i></button>
+                <button id="new-chat-btn-header" class="menu-btn" title="Cuộc trò chuyện mới"><i class="fas fa-pen-to-square"></i></button>
+                <span class="header-title">PAPS Chatbot</span>
+            </header>
+
+            <main id="chat-container" class="chat-container">
+                <!-- Welcome Screen (shown when no messages) -->
+                <div id="welcome-screen" class="welcome-screen">
+                    <div class="welcome-logo"><i class="fas fa-robot"></i></div>
+                    <h2 class="welcome-title">PAPS Chatbot</h2>
+                    <p class="welcome-subtitle">Trợ lý ảo thông minh về thủ tục hành chính công</p>
+                    <div class="welcome-suggestions">
+                        <span class="suggestion-pill">Trình tự thực hiện của Thủ tục đăng ký khai sinh là gì?</span>
+                        <span class="suggestion-pill">Điều kiện để thực hiện Thủ tục đăng ký kết hôn là gì?</span>
+                        <span class="suggestion-pill">Lệ phí của Thủ tục Cấp bản sao Trích lục hộ tịch?</span>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Scroll to bottom button -->
+            <button id="scroll-to-bottom-btn" class="scroll-to-bottom-btn" title="Cuộn xuống cuối" style="display: none;">
+                <i class="fas fa-chevron-down"></i>
+            </button>
+
+            <footer class="input-area">
+                <div id="default-suggestions" class="suggestions-container" style="display: none;">
+                </div>
+                <div class="input-area-inner">
+                    <form id="chat-form" class="chat-form">
+                        <textarea id="question-input" placeholder="Nhập câu hỏi của bạn ở đây..." rows="1"></textarea>
+                        <button type="button" id="mic-button" title="Nhập bằng giọng nói" aria-label="Micro">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <button type="submit" id="send-button" aria-label="Gửi">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                    <div class="footer-text">PAPS Chatbot có thể mắc lỗi. Hãy kiểm tra lại các thông tin quan trọng.</div>
+                </div>
+            </footer>
+        </div> <!-- End chat-wrapper -->
+    </div> <!-- End app-container -->
+    <script src="{{ url_for('static', path='/script.js') }}?v={{ cache_bust }}"></script>
+</body>
+</html>

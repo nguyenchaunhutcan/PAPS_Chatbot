@@ -1,0 +1,2 @@
+# Các thư viện được khai báo tập trung trong pyproject.toml.
+-e .
